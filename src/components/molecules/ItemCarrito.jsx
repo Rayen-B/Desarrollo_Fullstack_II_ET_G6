@@ -1,7 +1,7 @@
 import React from 'react';
 import { useCart } from '../../context/CartContext';
 import { useTienda } from '../../context/TiendaContext';
-import { factorDeItem } from '../../utils/stock';
+import { factorDeItem, MAX_POR_PRODUCTO } from '../../utils/stock';
 import { formatearPrecio } from '../../utils/formato';
 import { obtenerImagen } from '../../assets/images';
 
@@ -23,8 +23,14 @@ export default function ItemCarrito({ item }) {
           <span>{item.cantidad}</span>
           <button type="button" aria-label="Aumentar cantidad" disabled={item.cantidad >= maximo} onClick={() => actualizarCantidad(item.id, item.variante, item.cantidad + 1)}>+</button>
         </div>
-        {item.cantidad > maximo && (
+        {item.cantidad > maximo && maximo < MAX_POR_PRODUCTO && (
           <div className="cartitem-aviso">{maximo <= 0 ? 'Producto agotado' : maximo === 1 ? 'Solo queda 1' : `Solo quedan ${maximo}`}</div>
+        )}
+        {item.cantidad > MAX_POR_PRODUCTO && maximo >= MAX_POR_PRODUCTO && (
+          <div className="cartitem-aviso">{`Máximo ${MAX_POR_PRODUCTO} por pedido: baja la cantidad`}</div>
+        )}
+        {item.cantidad === MAX_POR_PRODUCTO && maximo >= MAX_POR_PRODUCTO && (
+          <div className="small text-muted">{`Máximo ${MAX_POR_PRODUCTO} por pedido`}</div>
         )}
       </div>
       <button className="cartremove" type="button" aria-label={'Eliminar ' + item.nombre} onClick={() => eliminarDelCarrito(item.id, item.variante)}>

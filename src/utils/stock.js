@@ -3,8 +3,16 @@ export const FACTOR_TROZO = 1 / 4; // un trozo es 1/4 de torta
 
 const redondear = (n) => Math.round(n * 1000) / 1000;
 
+// Máximo de unidades de un mismo producto (y presentación) en un pedido.
+// Es la misma regla que valida orden-service (@Max(50) en ItemOrdenRequestDTO): el front la aplica antes
+// para avisar en el carrito y no recién al pagar.
+export const MAX_POR_PRODUCTO = 50;
+
 // Porción de una línea del carrito (los carritos antiguos no guardan el factor, solo la variante)
 export const factorDeItem = (item) => item.factor || (item.variante === 'trozo' ? FACTOR_TROZO : 1);
+
+// Primera línea del carrito que pasa el máximo por pedido (o null si ninguna)
+export const lineaSobreLimite = (carrito) => (carrito || []).find((i) => i.cantidad > MAX_POR_PRODUCTO) || null;
 
 const tieneReceta = (producto) => Array.isArray(producto.receta) && producto.receta.length > 0;
 

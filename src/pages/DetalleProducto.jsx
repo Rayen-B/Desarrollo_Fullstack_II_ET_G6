@@ -9,7 +9,7 @@ import InsigniaEstado from '../components/atoms/InsigniaEstado';
 import { useCart } from '../context/CartContext';
 import images from '../assets/images';
 import { obtenerImagen } from '../assets/images';
-import { disponiblePorFactor, FACTOR_TROZO } from '../utils/stock';
+import { disponiblePorFactor, FACTOR_TROZO, MAX_POR_PRODUCTO } from '../utils/stock';
 import InfoNutricional from '../components/molecules/InfoNutricional';
 import { descripcionAHtml, textoPlano } from '../utils/descripcion';
 import { precioVitrina } from '../utils/formato';
@@ -51,6 +51,8 @@ export default function DetalleProducto() {
   const disponible = disponiblePorFactor(producto, insumos, factor);
   const maximo = Math.max(0, maximoPara(producto.codigo, factor));
   const enCarrito = carrito.filter((i) => i.codigo === producto.codigo && (i.variante || 'entera') === (esTorta ? variante : 'entera')).reduce((t, i) => t + i.cantidad, 0);
+  // El límite que manda es el máximo por pedido (no el stock) cuando el stock alcanzaría para más
+  const topePorPedido = enCarrito + maximo >= MAX_POR_PRODUCTO;
   const precioUnitario = esTorta && variante === 'trozo' ? Math.round(producto.precio * 0.25) : producto.precio;
   const precioTotal = precioUnitario * cantidad;
 
@@ -106,6 +108,9 @@ export default function DetalleProducto() {
                   +
                 </button>
               </div>
+              {topePorPedido && maximo > 0 && cantidad >= maximo && (
+                <div className="small text-muted mt-2">{`Máximo ${MAX_POR_PRODUCTO} unidades por pedido.`}</div>
+              )}
             </Form.Group>
 
             <div className="d-flex justify-content-between align-items-center border-top pt-3 mt-3">
@@ -120,7 +125,7 @@ export default function DetalleProducto() {
             disabled={maximo <= 0}
             onClick={() => { agregarConStock(producto, esTorta ? variante : 'entera', Math.min(cantidad, maximo)); setCantidad(1); abrirCarrito(); }}
           >
-            <i className="fas fa-shopping-bag me-2"></i> {disponible <= 0 ? 'Agotado' : maximo <= 0 ? 'Ya tienes todo el stock en tu carrito' : 'Agregar al Carrito'}
+            <i className="fas fa-shopping-bag me-2"></i> {disponible <= 0 ? 'Agotado' : maximo <= 0 ? (topePorPedido ? `Ya tienes el máximo (${MAX_POR_PRODUCTO}) en tu carrito` : 'Ya tienes todo el stock en tu carrito') : 'Agregar al Carrito'}
           </button>
           {enCarrito > 0 && maximo > 0 && <p className="small text-muted mt-2 mb-0 text-center">Ya tienes {enCarrito} en tu carrito · puedes agregar {maximo} más.</p>}
 

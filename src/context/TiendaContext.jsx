@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useCallback, useEffect } fr
 import { useCart } from './CartContext';
 import { obtenerProductos, PRODUCTOS_KEY } from '../services/storage';
 import { obtenerInsumos, INSUMOS_KEY } from '../services/insumos';
-import { maximoAgregable, FACTOR_TROZO } from '../utils/stock';
+import { maximoAgregable, FACTOR_TROZO, MAX_POR_PRODUCTO, factorDeItem } from '../utils/stock';
 import { modoServidor } from '../config';
 import { cargarCatalogoServidor, EVENTO_CATALOGO_ACTUALIZADO } from '../services/catalogo';
 
@@ -36,11 +36,16 @@ export function TiendaProvider({ children }) {
     return () => window.removeEventListener('storage', alCambiar);
   }, [recargarCatalogo]);
 
-  // Máximo que puede tener en el carrito un producto/presentación (sinItem: línea del carrito que no se cuenta)
+  // Máximo que puede tener en el carrito un producto/presentación (sinItem: línea del carrito que no se cuenta).
+  // Es lo menor entre el stock disponible y el máximo por pedido (MAX_POR_PRODUCTO) de esa misma línea.
   const maximoPara = useCallback((codigo, factor = 1, sinItem = null) => {
     const producto = catalogo.productos.find((p) => p.codigo === codigo);
     const otros = carrito.filter((i) => !(sinItem && i.id === sinItem.id && i.variante === sinItem.variante));
-    return maximoAgregable(producto, factor, otros, catalogo.productos, catalogo.insumos);
+    const porStock = maximoAgregable(producto, factor, otros, catalogo.productos, catalogo.insumos);
+    const enLaLinea = otros
+      .filter((i) => i.codigo === codigo && factorDeItem(i) === factor)
+      .reduce((total, i) => total + i.cantidad, 0);
+    return Math.max(0, Math.min(porStock, MAX_POR_PRODUCTO - enLaLinea));
   }, [catalogo, carrito]);
 
   // Agrega al carrito sin pasar del stock disponible. Devuelve cuántas unidades se agregaron.

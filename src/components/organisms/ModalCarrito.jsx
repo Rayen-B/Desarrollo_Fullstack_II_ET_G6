@@ -5,7 +5,7 @@ import { useTienda } from '../../context/TiendaContext';
 import { useOverlay } from '../../hooks/useOverlay';
 import ItemCarrito from '../molecules/ItemCarrito';
 import { formatearPrecio } from '../../utils/formato';
-import { descontarVenta } from '../../utils/stock';
+import { descontarVenta, lineaSobreLimite, MAX_POR_PRODUCTO } from '../../utils/stock';
 
 // Panel lateral del carrito. "Ir a pagar" lleva a la página de checkout (/checkout).
 export default function ModalCarrito() {
@@ -32,6 +32,11 @@ export default function ModalCarrito() {
 
   const irAPagar = () => {
     if (vacio) return;
+    const sobreLimite = lineaSobreLimite(carrito);
+    if (sobreLimite) {
+      setAviso(`Puedes pedir hasta ${MAX_POR_PRODUCTO} unidades de ${sobreLimite.nombre} por pedido. Ajusta la cantidad para continuar.`);
+      return;
+    }
     const stock = descontarVenta(productos, insumos, carrito);
     if (!stock.ok) {
       setAviso(`No hay stock suficiente de ${stock.faltante}. Ajusta la cantidad para continuar.`);

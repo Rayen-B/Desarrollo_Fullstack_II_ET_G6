@@ -11,6 +11,7 @@ import images from '../assets/images';
 import { obtenerImagen } from '../assets/images';
 import { disponiblePorFactor, FACTOR_TROZO, MAX_POR_PRODUCTO } from '../utils/stock';
 import InfoNutricional from '../components/molecules/InfoNutricional';
+import CampoCantidad from '../components/atoms/CampoCantidad';
 import { descripcionAHtml, textoPlano } from '../utils/descripcion';
 import { precioVitrina } from '../utils/formato';
 import '../assets/css/editor.css';
@@ -102,7 +103,7 @@ export default function DetalleProducto() {
                 <button type="button" className="btn-red btn-sm px-3" onClick={() => setCantidad(Math.max(1, cantidad - 1))}>
                   -
                 </button>
-                <span className="fw-bold fs-5">{cantidad}</span>
+                <CampoCantidad id="cantidad-producto" valor={cantidad} maximo={maximo} onCambio={setCantidad} />
                 <button type="button" className="btn-red btn-sm px-3" disabled={cantidad >= maximo}
                   onClick={() => setCantidad(Math.min(maximo, cantidad + 1))}>
                   +

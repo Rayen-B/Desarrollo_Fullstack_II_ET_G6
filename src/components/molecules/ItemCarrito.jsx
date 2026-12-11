@@ -2,6 +2,7 @@ import React from 'react';
 import { useCart } from '../../context/CartContext';
 import { useTienda } from '../../context/TiendaContext';
 import { factorDeItem, MAX_POR_PRODUCTO } from '../../utils/stock';
+import CampoCantidad from '../atoms/CampoCantidad';
 import { formatearPrecio } from '../../utils/formato';
 import { obtenerImagen } from '../../assets/images';
 
@@ -20,7 +21,12 @@ export default function ItemCarrito({ item }) {
         <div className="cartitem-price">{formatearPrecio(item.precio)}</div>
         <div className="cartqty">
           <button type="button" aria-label="Disminuir cantidad" onClick={() => actualizarCantidad(item.id, item.variante, item.cantidad - 1)}>-</button>
-          <span>{item.cantidad}</span>
+          <CampoCantidad
+            valor={item.cantidad}
+            maximo={maximo}
+            etiqueta={'Cantidad de ' + item.nombre}
+            onCambio={(n) => actualizarCantidad(item.id, item.variante, n)}
+          />
           <button type="button" aria-label="Aumentar cantidad" disabled={item.cantidad >= maximo} onClick={() => actualizarCantidad(item.id, item.variante, item.cantidad + 1)}>+</button>
         </div>
         {item.cantidad > maximo && maximo < MAX_POR_PRODUCTO && (

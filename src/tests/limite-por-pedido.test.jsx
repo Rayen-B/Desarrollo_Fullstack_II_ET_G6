@@ -88,6 +88,41 @@ describe('Máximo de unidades por producto en un pedido', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Puedes pedir hasta 50 unidades de La Cosecha de Papita por pedido');
   });
 
+  it('en el carrito se puede escribir la cantidad directamente', () => {
+    montar([linea(1)]);
+    const campo = screen.getByRole('textbox', { name: 'Cantidad de La Cosecha de Papita' });
+    fireEvent.change(campo, { target: { value: '30' } });
+    fireEvent.blur(campo);
+    expect(carrito.carrito[0].cantidad).toBe(30);
+  });
+
+  it('si se escribe más del máximo, queda en 50 (y con Enter también se confirma)', () => {
+    montar([linea(1)]);
+    const campo = screen.getByRole('textbox', { name: 'Cantidad de La Cosecha de Papita' });
+    fireEvent.change(campo, { target: { value: '80' } });
+    fireEvent.keyDown(campo, { key: 'Enter' });
+    expect(carrito.carrito[0].cantidad).toBe(50);
+    expect(campo).toHaveValue('50');
+  });
+
+  it('ignora letras y, si se deja vacío, vuelve a la cantidad anterior', () => {
+    montar([linea(7)]);
+    const campo = screen.getByRole('textbox', { name: 'Cantidad de La Cosecha de Papita' });
+    fireEvent.change(campo, { target: { value: 'ab' } });
+    expect(campo).toHaveValue('');
+    fireEvent.blur(campo);
+    expect(campo).toHaveValue('7');
+    expect(carrito.carrito[0].cantidad).toBe(7);
+  });
+
+  it('un 0 escrito queda en 1 (para quitar el producto está el botón de eliminar)', () => {
+    montar([linea(5)]);
+    const campo = screen.getByRole('textbox', { name: 'Cantidad de La Cosecha de Papita' });
+    fireEvent.change(campo, { target: { value: '0' } });
+    fireEvent.blur(campo);
+    expect(carrito.carrito[0].cantidad).toBe(1);
+  });
+
   it('lineaSobreLimite encuentra la línea que pasa el máximo', () => {
     expect(lineaSobreLimite([linea(10), { ...linea(51), id: 'X' }]).id).toBe('X');
     expect(lineaSobreLimite([linea(50)])).toBeNull();

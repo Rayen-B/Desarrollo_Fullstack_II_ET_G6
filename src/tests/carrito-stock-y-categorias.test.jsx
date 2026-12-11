@@ -117,7 +117,7 @@ describe('Stock en las páginas de la tienda', () => {
     const c = renderizar(<Rutas />, { ruta: '/producto/TAR002' });
     const mas = [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === '+');
     for (let i = 0; i < 5; i++) act(() => mas.click());
-    expect(mas.previousElementSibling.textContent).toBe('3');
+    expect(mas.previousElementSibling.value).toBe('3');
     expect(mas.disabled).toBe(true);
   });
 

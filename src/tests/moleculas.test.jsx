@@ -151,7 +151,7 @@ describe('ItemCarrito', () => {
     render(<CartProvider><TiendaProvider><ItemCarrito item={item} /></TiendaProvider></CartProvider>);
     expect(screen.getByText('Torta Panqueque')).toBeTruthy();
     expect(screen.getByText('$16.000')).toBeTruthy();
-    expect(screen.getByText('2')).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Cantidad de Torta Panqueque' })).toHaveValue('2');
   });
 
   it('en el carrito un producto gratis se muestra como $0', () => {

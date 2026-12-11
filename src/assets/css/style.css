@@ -2831,6 +2831,28 @@ footer {
   font-size: 0.78rem;
   font-weight: 700;
 }
+/* Cantidad escribible (detalle del producto y carrito) */
+.campo-cantidad {
+  width: 56px;
+  padding: 4px 6px;
+  border: 1px solid #eadfd5;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: inherit;
+}
+.campo-cantidad:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(242, 146, 29, 0.2);
+}
+.cartqty .campo-cantidad {
+  width: 44px;
+  padding: 2px 4px;
+  font-size: 0.78rem;
+}
 .cartremove {
   align-self: start;
   border: none;

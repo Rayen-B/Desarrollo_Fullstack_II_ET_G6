@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import AdminLayout from '../../components/organisms/AdminLayout';
 import FeedbackCampo, { claseValidacion } from '../../components/atoms/FeedbackCampo';
 import { useAuth } from '../../context/AuthContext';
-import { regionesYComunas } from '../../utils/regiones';
+import { regionesYComunas, ubicacionDe } from '../../utils/regiones';
 import { validarEmail, validarPassword } from '../../utils/validaciones';
 import { validarNombreUsuario, validarApellidos, validarDireccion } from './AdminUsuarioForm';
 import images from '../../assets/images';
@@ -30,8 +30,7 @@ export default function AdminPerfil() {
     apellidos: usuario.apellidos || '',
     correo: usuario.correo || '',
     fechaNacimiento: usuario.fechaNacimiento || '',
-    region: usuario.region || '',
-    comuna: usuario.comuna || '',
+    ...ubicacionDe(usuario),
     direccion: usuario.direccion || ''
   }));
   const [feedback, setFeedback] = useState({});

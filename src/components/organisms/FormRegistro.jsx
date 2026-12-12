@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import CampoTexto from '../molecules/CampoTexto';
-import { REGIONES_CHILE } from '../../data/regionesChile';
+import { regionesYComunas, comunasDe } from '../../utils/regiones';
 import { validarRegistro, evaluarReglasPassword } from '../../utils/validaciones';
 
 const REGLAS = [
@@ -81,13 +81,13 @@ export default function FormRegistro() {
         <div className="col-sm-6">
           <CampoTexto as="select" id="regRegion" name="region" label="Región" requerido value={valores.region} onChange={cambiar} onBlur={alSalir} error={errores.region}>
             <option value="">Selecciona tu región</option>
-            {Object.keys(REGIONES_CHILE).map((region) => <option key={region} value={region}>{region}</option>)}
+            {regionesYComunas.map(({ region }) => <option key={region} value={region}>{region}</option>)}
           </CampoTexto>
         </div>
         <div className="col-sm-6">
           <CampoTexto as="select" id="regComuna" name="comuna" label="Comuna" requerido disabled={!valores.region} value={valores.comuna} onChange={cambiar} onBlur={alSalir} error={errores.comuna}>
             <option value="">{valores.region ? 'Selecciona tu comuna' : 'Primero elige una región'}</option>
-            {(REGIONES_CHILE[valores.region] || []).map((comuna) => <option key={comuna} value={comuna}>{comuna}</option>)}
+            {comunasDe(valores.region).map((comuna) => <option key={comuna} value={comuna}>{comuna}</option>)}
           </CampoTexto>
         </div>
       </div>

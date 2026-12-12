@@ -143,13 +143,13 @@ Cada producto tiene un **stock en vitrina** (unidades ya preparadas) y, opcional
 src/                  # Frontend
 ├── components/       # atoms · molecules · organisms · secciones (Atomic Design)
 ├── context/          # Estado global: Auth (sesión), Cart (carrito), Tienda (buscador y stock)
-├── data/             # Datos iniciales: recetas, blog y regiones de Chile
+├── data/             # Datos iniciales: recetas y blog
 ├── hooks/            # useFormulario, useSeo, useOverlay, useCategorias, useSoloAdmin...
 ├── pages/            # Vistas de la tienda y pages/admin (panel)
 ├── services/         # api.js (cliente HTTP con JWT), sesion.js, auth.js, catalogo.js,
 │                     # ordenesServidor.js, nutricion.js y storage.js (localStorage)
 ├── tests/            # Pruebas unitarias (Vitest)
-└── utils/            # Validaciones, formato, pago, stock, órdenes y reportes
+└── utils/            # Validaciones, regiones y comunas, formato, pago, stock, órdenes y reportes
 
 backend/
 ├── eureka-server/    # Registro de servicios
@@ -170,7 +170,7 @@ Cada vista tiene su propio `<title>`, meta description y URL canónica (`useSeo`
 
 ## 🧪 Pruebas
 
-- **Frontend: 653 pruebas** en `src/tests/` (26 archivos), con Vitest y Testing Library. Cobertura de líneas: 94,51%.
+- **Frontend: 671 pruebas** en `src/tests/` (28 archivos), con Vitest y Testing Library. Cobertura de líneas: 94,7%.
 - **Backend: 117 pruebas** con JUnit 5 y Mockito (Usuarios 28, Catálogo 41, Órdenes 19, Nutrición 18, Gateway 10 y Eureka 1), con reporte de cobertura JaCoCo.
 - Cubren renderizado, estado, eventos, rutas protegidas, flujos de compra con pago correcto y con error, validaciones (RUN, correos, tarjetas, precios), reglas de stock, seguridad del JWT y permisos por rol.
 

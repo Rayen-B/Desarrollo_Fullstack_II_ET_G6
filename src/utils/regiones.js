@@ -1,4 +1,4 @@
-// Regiones y comunas de Chile
+// Las 16 regiones y 346 comunas de Chile. Es la única lista del proyecto: registro, checkout, perfil y usuarios del panel.
 
 export const regionesYComunas = [
     {
@@ -66,3 +66,16 @@ export const regionesYComunas = [
         comunas: ["Punta Arenas", "Laguna Blanca", "Río Verde", "San Gregorio", "Cabo de Hornos", "Antártica", "Porvenir", "Primavera", "Timaukel", "Natales", "Torres del Paine"]
     }
 ];
+
+export const comunasDe = (region) => regionesYComunas.find((r) => r.region === region)?.comunas || [];
+
+// Región y comuna de una cuenta, con los nombres de esta lista.
+// Antes el registro guardaba nombres cortos ("Valparaíso" en vez de "Región de Valparaíso") y los formularios no los reconocían.
+export function ubicacionDe(usuario) {
+  const guardada = (usuario?.region || '').trim();
+  const region = guardada
+    ? (regionesYComunas.find((r) => r.region === guardada) || regionesYComunas.find((r) => r.region.includes(guardada)))?.region || ''
+    : '';
+  const comuna = usuario?.comuna === 'Puerto Natales' ? 'Natales' : usuario?.comuna || '';
+  return { region, comuna: comunasDe(region).includes(comuna) ? comuna : '' };
+}

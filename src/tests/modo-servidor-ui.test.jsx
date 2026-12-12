@@ -130,7 +130,7 @@ describe('Registro (modo servidor)', () => {
     escribir(porId(c, 'regCorreo'), 'nuevo@correo.cl');
     escribir(porId(c, 'regPassword'), 'Clave@1234');
     escribir(porId(c, 'regConfirmar'), 'Clave@1234');
-    escribir(porId(c, 'regRegion'), 'Valparaíso');
+    escribir(porId(c, 'regRegion'), 'Región de Valparaíso');
     escribir(porId(c, 'regComuna'), 'Viña del Mar');
     enviarFormulario(formulario(c));
   };
@@ -142,7 +142,7 @@ describe('Registro (modo servidor)', () => {
     await esperar();
     expect(textoDe(c)).toContain('Cuenta creada correctamente');
     const cuerpo = JSON.parse(llamadas('POST')[0][1].body);
-    expect(cuerpo).toMatchObject({ nombre: 'Nuevo Cliente', correo: 'nuevo@correo.cl', password: 'Clave@1234', region: 'Valparaíso', comuna: 'Viña del Mar' });
+    expect(cuerpo).toMatchObject({ nombre: 'Nuevo Cliente', correo: 'nuevo@correo.cl', password: 'Clave@1234', region: 'Región de Valparaíso', comuna: 'Viña del Mar' });
     expect(cuerpo.rol).toBeUndefined(); // el rol Cliente lo fija el servidor, el cliente no puede pedir otro
     expect(localStorage.getItem('tienda_usuarios_db') || '').not.toContain('nuevo@correo.cl');
   });

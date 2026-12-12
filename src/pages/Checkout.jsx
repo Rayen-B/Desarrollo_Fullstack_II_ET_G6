@@ -12,7 +12,7 @@ import {
 } from '../utils/pago';
 import TarjetaCredito from '../components/molecules/TarjetaCredito';
 import { formatearPrecio } from '../utils/formato';
-import { regionesYComunas } from '../utils/regiones';
+import { regionesYComunas, comunasDe, ubicacionDe } from '../utils/regiones';
 import { crearOrden, descontarStock } from '../services/db';
 import { modoServidor } from '../config';
 import { crearOrdenServidor, guardarOrdenEnCopia } from '../services/ordenesServidor';
@@ -20,6 +20,13 @@ import { cargarCatalogoServidor } from '../services/catalogo';
 import { mensajeServidor } from '../services/sincronizacion';
 import { useTienda } from '../context/TiendaContext';
 import { factorDeItem } from '../utils/stock';
+
+// Dirección de la cuenta; si no tiene una válida, se parte de Santiago
+const ubicacionInicial = (usuario) => {
+  const { region, comuna } = ubicacionDe(usuario);
+  if (!region) return { region: 'Región Metropolitana de Santiago', comuna: 'Santiago' };
+  return { region, comuna: comuna || comunasDe(region)[0] };
+};
 
 const textoEntrega = (d) => (d.metodoEntrega === 'despacho' ? `Despacho: ${d.direccion.trim()}, ${d.comuna}, ${d.region}` : 'Retiro en tienda');
 
@@ -38,8 +45,7 @@ export default function Checkout() {
     correo: usuario?.correo || '',
     telefono: '',
     metodoEntrega: 'retiro',
-    region: usuario?.region || 'Región Metropolitana de Santiago',
-    comuna: usuario?.comuna || 'Santiago',
+    ...ubicacionInicial(usuario),
     direccion: usuario?.direccion || '',
     metodoPago: 'tarjeta',
     numTarjeta: '',
@@ -119,7 +125,7 @@ export default function Checkout() {
     timerCopiado.current = setTimeout(() => setCopiado(''), 1800);
   };
 
-  const comunas = regionesYComunas.find((r) => r.region === datos.region)?.comunas || [];
+  const comunas = comunasDe(datos.region);
 
   const cambiar = (e) => {
     const { name, value } = e.target;
@@ -130,7 +136,7 @@ export default function Checkout() {
     else if (name === 'pagaCon') valorFormateado = value.replace(/\D/g, '').slice(0, 9);
     setDatos((d) => {
       const nuevos = { ...d, [name]: valorFormateado };
-      if (name === 'region') nuevos.comuna = (regionesYComunas.find((r) => r.region === value)?.comunas || [])[0] || '';
+      if (name === 'region') nuevos.comuna = comunasDe(value)[0] || '';
       return nuevos;
     });
     if (errores[name]) setErrores((errs) => ({ ...errs, [name]: undefined }));

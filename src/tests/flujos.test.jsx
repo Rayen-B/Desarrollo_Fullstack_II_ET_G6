@@ -134,7 +134,7 @@ describe('Registro de clientes', () => {
     escribir(porId(c, 'regCorreo'), 'nuevo@correo.cl');
     escribir(porId(c, 'regPassword'), 'Clave@1234');
     escribir(porId(c, 'regConfirmar'), 'Clave@1234');
-    escribir(porId(c, 'regRegion'), 'Valparaíso');
+    escribir(porId(c, 'regRegion'), 'Región de Valparaíso');
     escribir(porId(c, 'regComuna'), 'Viña del Mar');
     enviarFormulario(formulario(c));
     expect(textoDe(c)).toContain('Cuenta creada correctamente');

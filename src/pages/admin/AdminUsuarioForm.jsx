@@ -3,7 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import AdminLayout from '../../components/organisms/AdminLayout';
 import FeedbackCampo, { claseValidacion } from '../../components/atoms/FeedbackCampo';
 import { useAuth } from '../../context/AuthContext';
-import { regionesYComunas } from '../../utils/regiones';
+import { regionesYComunas, ubicacionDe } from '../../utils/regiones';
 import { validarRUN, validarEmail, validarPassword } from '../../utils/validaciones';
 import { modoServidor } from '../../config';
 import { mensajeServidor } from '../../services/sincronizacion';
@@ -59,8 +59,7 @@ export default function AdminUsuarioForm() {
       correo: u.correo || '',
       password: modoServidor() ? '' : (u.password || ''),
       fechaNacimiento: u.fechaNacimiento || '',
-      region: u.region || '',
-      comuna: u.comuna || '',
+      ...ubicacionDe(u),
       direccion: u.direccion || ''
     });
   }, [runParam, idParam, usuariosDB]);
